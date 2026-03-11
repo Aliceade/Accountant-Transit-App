@@ -1,0 +1,14 @@
+# Dependency folders
+node_modules/
+
+# Local Environment Secrets
+.env
+.env.local
+
+# Build folders
+client/build/
+dist/
+
+# System files
+.DS_Store
+Thumbs.db

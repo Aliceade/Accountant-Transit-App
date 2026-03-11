@@ -1,0 +1,44 @@
+PROJECT TITLE: Application-Based Benchmarking of Redis vs. MongoDB for GTFS Trip Planning
+PREPARED FOR: AuditTransit v1.0 (Accountant Transit Expense Tracker)
+
+1. INTRODUCTION TO GTFS DATA
+GTFS (General Transit Feed Specification) is the industry standard for public transit 
+schedules. It contains geographic stop locations (stops.txt), routes (routes.txt), 
+and arrival/departure times (stop_times.txt).
+For trip planning, GTFS allows an application to calculate the most cost-effective 
+and time-efficient path between two coordinates using spatial queries.
+
+2. OVERVIEW OF REDIS AND MONGODB
+- Redis: An in-memory, key-value data store. Key features include sub-millisecond 
+  latency and specialized Geospatial commands (GEOADD/GEORADIUS).
+- MongoDB: A NoSQL document database. Key features include BSON storage, 
+  flexible schemas, and powerful 2dsphere indexing for complex spatial joins.
+
+3. BENCHMARKING CRITERIA
+Performance was measured based on:
+- Latency: Speed of retrieving the nearest transit stop to an accountant's office.
+- Scalability: The ability to store 10+ years of transit logs for audit purposes.
+- Ease of Use: How easily CSV-based GTFS data can be mapped to the database schema.
+
+4. DATA INGESTION AND STORAGE
+- MongoDB: GTFS CSVs are converted to JSON and stored as documents. Storage is 
+  on-disk, ensuring high persistence for historical records.
+- Redis: Data is stored in RAM. While faster, it is limited by memory capacity 
+  and is less efficient for storing massive historical datasets.
+
+5. QUERY PERFORMANCE
+MongoDB handles trip planning using the $near and $geoWithin operators. 
+Example Query: db.stops.find({ location: { $near: { $geometry: { type: "Point", 
+coordinates: [lng, lat] }, $maxDistance: 1000 } } })
+Redis provides faster lookups for "Real-Time" bus tracking, while MongoDB is 
+superior for "Schedule Planning" involving multiple data filters.
+
+6. SCALABILITY AND RECOMMENDATION
+For a professional accounting application, MongoDB is the recommended database. 
+It provides a balance of high-speed spatial querying and long-term, cost-effective 
+data persistence required for financial audits.
+
+7. CONCLUSION
+While Redis is the champion of raw speed for real-time tracking, MongoDB’s 
+2dsphere indexing and document structure make it the ideal choice for 
+transit-based trip planning and expense reporting applications.
